@@ -1,0 +1,66 @@
+.page-chantier .haut {
+  padding-block: 16px 36px;
+}
+.page-chantier .photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 4px;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.page-chantier figure {
+  margin: 0;
+}
+.page-chantier figure img,
+.page-chantier figure .vide {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+.page-chantier figcaption {
+  padding: 9px 20px;
+  background: var(--cyan);
+  color: #fff;
+  font-weight: 600;
+}
+.page-chantier figcaption.noir {
+  background: var(--noir);
+}
+.page-chantier dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: 0 0 clamp(36px, 5vw, 60px);
+}
+.page-chantier dl div {
+  flex: 1 1 150px;
+  padding-block: 16px;
+  border-top: 2px solid var(--cyan);
+}
+.page-chantier dt {
+  font-size: 1rem;
+}
+.page-chantier dd {
+  margin: 0;
+  font: 700 1.3rem/1.3 var(--titre);
+}
+.page-chantier .galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.page-chantier .galerie img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.page-chantier blockquote {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+.page-chantier blockquote footer {
+  font-size: 1.125rem;
+  margin-top: 8px;
+}

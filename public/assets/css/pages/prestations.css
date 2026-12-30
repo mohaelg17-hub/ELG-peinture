@@ -1,0 +1,9 @@
+.page-prestations .haut {
+  padding-block: 16px var(--bloc);
+}
+.page-prestations h1 {
+  margin: 6px 0 36px;
+}
+.page-prestations .lignes h2 {
+  font-size: 1.6rem;
+}

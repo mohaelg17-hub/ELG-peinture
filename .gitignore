@@ -1,0 +1,7 @@
+/config/config.php
+/stockage/photos-devis/*
+/stockage/journaux/*
+!.gitkeep
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,1 @@
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path fill="#00596C" d="M0 0h40v40H0z"/><path fill="#FBFBF8" d="M10 8h20v5H15v4.5h13v5H15V27h15v5H10z"/><path fill="#CC8F00" d="M15 17.5h13v5H15z"/></svg>

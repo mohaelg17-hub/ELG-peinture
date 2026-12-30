@@ -1,0 +1,16 @@
+.page-zone .haut {
+  padding-block: 16px var(--bloc);
+}
+.page-zone h1 {
+  margin: 6px 0 20px;
+}
+.page-zone .accroche {
+  margin-bottom: 36px;
+}
+.page-zone .lignes h2 {
+  font-size: 1.45rem;
+}
+.page-zone .loin {
+  margin: 48px 0 10px;
+  font-size: 1.6rem;
+}

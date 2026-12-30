@@ -1,0 +1,127 @@
+/* En-tête */
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 22px clamp(20px, 2.6vw, 44px);
+}
+.entete .marque {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  font: 750 1.65rem/1 var(--titre);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.entete .marque svg {
+  width: 56px;
+  height: 56px;
+}
+.entete ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(22px, 3vw, 46px);
+  list-style: none;
+  padding: 0;
+}
+.entete li a {
+  display: block;
+  padding: 10px 0;
+  font-weight: 650;
+  font-size: 1.22rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.entete li a:hover {
+  border-color: var(--cyan);
+}
+.entete li a[aria-current] {
+  border-color: var(--jaune);
+}
+.entete .bouton {
+  min-height: 58px;
+  padding-inline: 34px;
+  font-size: 1.18rem;
+}
+@media (max-width: 860px) {
+  .entete {
+    padding-block: 16px 10px;
+  }
+  .entete nav {
+    order: 3;
+    width: 100%;
+  }
+  .entete ul {
+    gap: 0 14px;
+  }
+  .entete li a {
+    font-size: 0.94rem;
+  }
+  .entete .marque {
+    font-size: 1.35rem;
+  }
+  .entete .marque svg {
+    width: 46px;
+    height: 46px;
+  }
+  .entete .bouton {
+    min-height: 50px;
+    padding-inline: 24px;
+  }
+}
+
+/* Fil d'Ariane */
+
+.fil ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  font-size: 1rem;
+}
+.fil li {
+  padding-block: 9px;
+}
+.fil li + li::before {
+  content: '/' / '';
+  margin-inline: 10px;
+}
+
+/* Pied de page */
+
+.pied {
+  background: var(--noir);
+  color: #fff;
+  padding-block: 40px;
+  font-size: 1.06rem;
+}
+.pied .cadre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px 48px;
+}
+.pied address {
+  font-style: normal;
+}
+.pied a {
+  color: #fff;
+}
+.pied a:hover {
+  color: var(--cyan-clair);
+}
+.pied :focus-visible {
+  outline-color: #fff;
+}
+.pied ul {
+  list-style: none;
+  padding: 0;
+}
+.pied li a {
+  display: inline-block;
+  padding-block: 7px;
+}

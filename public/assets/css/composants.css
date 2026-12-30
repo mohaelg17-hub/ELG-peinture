@@ -1,0 +1,290 @@
+/* Bloc d'appel au devis */
+
+.appel .cadre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 64px;
+  padding-block: clamp(44px, 6vw, 76px);
+}
+.appel .cadre > div {
+  flex: 1 1 320px;
+}
+.appel h2 {
+  margin-bottom: 8px;
+}
+
+/* Comparateur avant / après */
+
+.facade {
+  --pos: 46%;
+  border: 4px solid var(--cyan);
+}
+.facade .scene {
+  position: relative;
+  height: clamp(210px, 23vw, 330px);
+  overflow: hidden;
+  background: linear-gradient(to top, #a9b8a6 7.55%, #bfdde4 7.55%);
+}
+.facade .scene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.facade .avant {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.facade .barre {
+  position: absolute;
+  inset-block: 0;
+  left: var(--pos);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--noir);
+  pointer-events: none;
+}
+.facade .barre span {
+  position: absolute;
+  top: 14%;
+  left: -22px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--noir);
+}
+.facade input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.facade .scene:has(input:focus-visible) .barre span {
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 7px var(--noir);
+}
+.facade .legende {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: var(--cyan);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Dessins des prestations */
+
+.mur svg {
+  width: 100%;
+  height: clamp(260px, 34vw, 440px);
+}
+.mur .legende {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--cyan);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+}
+.mur .legende span {
+  padding: 10px 2px;
+}
+
+.teintes svg {
+  width: 100%;
+  height: clamp(280px, 37vw, 484px);
+}
+
+/* Image d'exemple d'un chantier */
+
+.visuel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.visuel .mur {
+  height: 100%;
+}
+.visuel svg {
+  width: 100%;
+  height: 100%;
+}
+.visuel span {
+  position: absolute;
+  left: 7%;
+  top: 8%;
+  padding: 4px 12px;
+  background: var(--noir);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Carte de chantier */
+
+.carte img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.carte h2,
+.carte h3 {
+  margin: 16px 0 2px;
+  font-size: 1.45rem;
+}
+
+/* Carrousel des chantiers */
+
+.carrousel {
+  --vue: min(86vw, 860px);
+  margin-bottom: 1.2rem;
+}
+.carrousel .piste {
+  position: relative;
+  display: flex;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 6px calc((100% - var(--vue)) / 2) 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carrousel .piste::-webkit-scrollbar {
+  display: none;
+}
+.carrousel .piste:focus-visible {
+  outline-offset: -4px;
+}
+.carrousel li {
+  flex: 0 0 var(--vue);
+  scroll-snap-align: center;
+  padding-inline: 8px;
+}
+.carrousel .photo {
+  overflow: hidden;
+}
+.carrousel .photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.carrousel .infos {
+  background: var(--noir);
+  padding: 22px 26px 18px;
+}
+.carrousel h3 {
+  color: #fff;
+  font-size: 1.45rem;
+  margin-bottom: 14px;
+}
+.carrousel dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin: 0 0 8px;
+}
+.carrousel dt {
+  font-size: 0.92rem;
+}
+.carrousel dd {
+  margin: 0;
+  font-weight: 700;
+}
+.carrousel .infos a {
+  display: inline-block;
+  padding-block: 10px;
+  font-weight: 700;
+}
+/* La photo choisie est encadrée et agrandie, ses voisines sont réduites et assombries. */
+.carrousel.pret li {
+  transform: scale(0.74);
+  transform-origin: 50% 32%;
+  filter: brightness(0.55);
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.55s;
+  cursor: pointer;
+}
+.carrousel.pret li.actif {
+  transform: none;
+  filter: none;
+  cursor: auto;
+}
+.carrousel.pret .photo > * {
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.carrousel.pret .actif .photo {
+  border: 4px solid var(--jaune);
+  border-bottom: 0;
+}
+.carrousel.pret .actif .infos {
+  border: 4px solid var(--jaune);
+  border-top: 0;
+}
+.carrousel.pret .actif .photo > * {
+  transform: scale(1.07);
+}
+.carrousel.pret .infos {
+  transition: opacity 0.35s;
+}
+.carrousel.pret li:not(.actif) .infos {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Les flèches sont collées aux bords de la photo, à mi-hauteur. */
+.carrousel {
+  position: relative;
+}
+.carrousel .commandes p {
+  margin: 18px auto 0;
+  text-align: center;
+  font-weight: 700;
+}
+.carrousel button {
+  position: absolute;
+  z-index: 2;
+  top: calc(6px + (var(--vue) - 16px) * 0.3125 - 29px);
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: var(--jaune);
+  color: var(--noir);
+  cursor: pointer;
+}
+.carrousel button[data-pas='-1'] {
+  left: max(4px, calc(50% - var(--vue) / 2 - 58px));
+}
+.carrousel button[data-pas='1'] {
+  right: max(4px, calc(50% - var(--vue) / 2 - 58px));
+}
+.carrousel button:hover {
+  background: #fff;
+}
+.carrousel button svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+@media (max-width: 860px) {
+  .carrousel button {
+    width: 48px;
+    height: 48px;
+  }
+}
